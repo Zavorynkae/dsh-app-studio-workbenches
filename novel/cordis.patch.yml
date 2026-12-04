@@ -1,0 +1,7 @@
+# Self-mount overlay for the novel continuation workbench. `dsh plugin add`
+# installs the package and applies this patch, so the host face loads without a
+# manual `--patch`. The browser face loads through the package.json dsh.client
+# field.
+- insert:
+    - id: novel-workbench
+      name: '@zavorynkae/dsh-novel-workbench'

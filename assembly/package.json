@@ -1,0 +1,57 @@
+{
+  "name": "@zavorynkae/dsh-assembly-workbench",
+  "version": "0.2.3-alpha.2",
+  "type": "module",
+  "description": "App Studio assembly workbench for DeepSeekHarness: one right-Sidebar tab over the current Session, plus the module, assembly, and generated-app data routes it reads.",
+  "publishConfig": { "access": "public" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zavorynkae/dsh-app-studio-workbenches.git",
+    "directory": "assembly"
+  },
+  "homepage": "https://github.com/zavorynkae/dsh-app-studio-workbenches/tree/main/assembly#readme",
+  "bugs": { "url": "https://github.com/zavorynkae/dsh-app-studio-workbenches/issues" },
+  "main": "lib/index.js",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./client": { "default": "./lib/client.js" },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "src", "runtime", "cordis.patch.yml"],
+  "engines": { "dsh": ">=0.2.1" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/sync-runtime.mjs",
+    "verify": "node --check lib/index.js && node --check lib/client.js"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-api-session-controller": "*",
+    "@deepseek-ai/dsh-client-locale": "*",
+    "@deepseek-ai/dsh-client-store": "*",
+    "@deepseek-ai/dsh-client-ui-conversation": "*",
+    "@deepseek-ai/dsh-client-ui-renderer": "*",
+    "@deepseek-ai/dsh-client-ui-session": "*",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "*",
+    "@deepseek-ai/dsh-client-ui-slots": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-session": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "react": "^18.2.0"
+  }
+}

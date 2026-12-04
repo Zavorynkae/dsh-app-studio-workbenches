@@ -1,0 +1,8 @@
+# Only dependency trees and pack output are excluded.
+#
+# This repository carries the built `lib/` and `runtime/` artifacts on purpose:
+# `dsh plugin add "git+https://...#<tag>&path:/assembly"` installs the committed
+# tree with no build step, so a checkout without the artifacts is not installable.
+node_modules/
+.gitignore.swp
+*.tgz
